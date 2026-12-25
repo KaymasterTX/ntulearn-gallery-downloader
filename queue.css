@@ -1,0 +1,36 @@
+:root { color-scheme: light; font: 15px/1.6 "Segoe UI","Microsoft YaHei",sans-serif; color:#182337; background:#f4f6fa; }
+* { box-sizing:border-box; }
+body { margin:0; }
+main { width:min(820px, 100%); margin: 0 auto; padding:40px 24px; }
+header { border-top:4px solid #263f73; padding:18px 0 24px; }
+header p { color:#52627b; margin:0; }
+h1,h2,p { margin:0; }
+h1 { font-size:30px; letter-spacing:-.04em; line-height:1.35; margin-bottom:4px; }
+h2 { font-size:20px; }
+section,footer { background:white; border:1px solid #d7dfeb; border-radius:9px; margin-bottom:16px; padding:20px 24px; }
+fieldset { border:0; padding:0; margin:0; display:flex; flex-wrap:wrap; gap:6px 22px; }
+legend { padding:0; margin-bottom:8px; font-weight:650; }
+input[type=checkbox] { accent-color:#263f73; width:16px; height:16px; margin:0 6px 0 0; vertical-align:-2px; }
+label { cursor:pointer; }
+.hint,#count { color:#56657a; font-size:13px; }
+.hint { margin-top:10px; }
+.heading,.selection,.actions { display:flex; align-items:center; flex-wrap:wrap; gap:12px; }
+.heading,.selection { justify-content:space-between; }
+#status { margin:8px 0; }
+#notice { background:#fff5dd; color:#68480d; border-radius:5px; padding:8px 12px; margin:8px 0; white-space:pre-line; }
+.selection { border-top:1px solid #e2e7ee; padding:12px 0 6px; }
+ul { padding:0; margin:0; list-style:none; }
+li { padding:10px 0; border-top:1px solid #e2e7ee; overflow-wrap:anywhere; }
+li label { display:flex; align-items:baseline; font-weight:550; }
+li input { flex-shrink:0; }
+.result { padding-left:22px; font-size:13px; color:#44536a; }
+.result.issue { color:#875014; }
+button { color:#243952; background:#fff; border:1px solid #bfcadd; border-radius:6px; padding:7px 13px; font:inherit; cursor:pointer; }
+button:hover { background:#eff3fa; }
+button.primary { background:#243f71; border-color:#243f71; color:white; font-weight:600; }
+button.primary:hover { background:#182e58; }
+button.quiet { border-color:transparent; }
+button.retry { padding:1px 6px; margin-left:6px; font-size:12px; }
+button:disabled { opacity:.5; cursor:default; }
+[hidden] { display:none !important; }
+@media(max-width:500px) { main { padding:16px 10px; } section,footer { padding:14px; } }

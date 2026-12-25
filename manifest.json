@@ -1,0 +1,20 @@
+{
+  "manifest_version": 3,
+  "name": "NTULearn 课程下载",
+  "version": "1.0.0",
+  "description": "在课程 Media Gallery 中批量选择讲次，下载播放器提供的视频、字幕或逐字稿。",
+  "minimum_chrome_version": "106",
+  "permissions": ["scripting", "webNavigation", "downloads", "storage"],
+  "host_permissions": [
+    "https://ntulearn.ntu.edu.sg/*",
+    "https://ntulearnvideo.ntu.edu.sg/*",
+    "https://*.kaltura.com/*"
+  ],
+  "content_scripts": [{
+    "matches": ["https://ntulearn.ntu.edu.sg/*", "https://ntulearnvideo.ntu.edu.sg/*"],
+    "js": ["gallery-button.js"],
+    "run_at": "document_idle"
+  }],
+  "background": { "service_worker": "background.js" },
+  "action": { "default_title": "从本页批量下载课程媒体" }
+}

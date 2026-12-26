@@ -15,13 +15,13 @@
         <label><input type="checkbox" id="captions"> 字幕（含时间轴）</label>
         <label><input type="checkbox" id="transcript"> 逐字稿（TXT）</label>
       </fieldset>
-      <p class="hint">视频取主视频流，字幕取下载菜单中排在首位的语言。逐字稿使用播放器当前语言。</p>
+      <p class="hint">视频和字幕各取下载面板中首个符合条件的选项，逐字稿使用播放器当前语言。建议先选一讲测试。</p>
     </section>
     <section aria-label="讲次">
       <div class="heading"><h2>课程讲次</h2><button id="scan" type="button">重新扫描</button></div>
       <p id="status" role="status">正在读取课程页面…</p>
       <div id="notice" hidden></div>
-      <div class="selection" hidden id="selection"><label><input type="checkbox" id="all" checked> 全选</label><span id="count"></span></div>
+      <div class="selection" hidden id="selection"><label><input type="checkbox" id="all"> 全选</label><span id="count" aria-live="polite"></span></div>
       <ul id="entries"></ul>
     </section>
     <footer>

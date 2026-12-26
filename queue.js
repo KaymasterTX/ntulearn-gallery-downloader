@@ -16,14 +16,19 @@ function eligible(row, kind) {
   return !["tracked","complete","uncertain"].includes(row.results[kind]?.state);
 }
 
+function pendingJobs(checked) {
+  const formats = kinds();
+  return checked.flatMap(row => formats.filter(kind => eligible(row, kind)).map(kind => ({row, kind})));
+}
+
 function updateControls() {
   const checked = rows.filter(r => r.check.checked);
-  const work = checked.reduce((n, r) => n + kinds().filter(k => eligible(r,k)).length, 0);
+  const work = pendingJobs(checked).length;
   el("start").disabled = busy || !work;
   el("all").disabled = busy;
   el("all").checked = rows.length > 0 && checked.length === rows.length;
   el("all").indeterminate = checked.length > 0 && checked.length < rows.length;
-  el("count").textContent = "已选 " + checked.length + " / " + rows.length + " 讲";
+  el("count").textContent = "已选 " + checked.length + " / " + rows.length + " 讲 · 待提交 " + work + " 个文件";
   el("scan").disabled = el("formats").disabled = busy;
   for (const row of rows) row.check.disabled = busy;
 }
@@ -57,7 +62,7 @@ function setResult(row, kind, result) {
 function buildRow(item) {
   const check = document.createElement("input");
   check.type = "checkbox";
-  check.checked = true;
+  check.checked = false;
   check.addEventListener("change", updateControls);
   const label = document.createElement("label");
   label.append(check, document.createTextNode(item.title));
@@ -83,10 +88,13 @@ async function scan() {
     el("entries").replaceChildren();
     rows = result.items.map(buildRow);
     el("selection").hidden = !rows.length;
-    el("status").textContent = rows.length ? "已识别 " + rows.length + " 讲。" : "暂未读取到讲次。";
+    el("status").textContent = rows.length ? "已识别 " + rows.length + " 讲。请勾选允许保存的讲次。" : "暂未读取到讲次。";
     el("notice").textContent = result.note;
     el("notice").hidden = !result.note;
   } catch (err) {
+    rows = [];
+    el("entries").replaceChildren();
+    el("selection").hidden = true;
     el("status").textContent = "无法读取课程列表。";
     el("notice").textContent = err.message || "请回到课程媒体库，再次打开扩展。";
     el("notice").hidden = false;
@@ -117,9 +125,15 @@ chrome.downloads.onChanged.addListener(change => {
 
 async function start() {
   if (busy) return;
-  const jobs = rows.filter(r => r.check.checked).flatMap(row => kinds()
-    .filter(kind => eligible(row, kind)).map(kind => ({row, kind})));
+  const jobs = pendingJobs(rows.filter(row => row.check.checked));
   if (!jobs.length) return;
+  const lectures = new Set(jobs.map(job => job.row)).size;
+  const counts = kinds().map(kind => {
+    const count = jobs.filter(job => job.kind === kind).length;
+    return count ? names[kind] + " " + count + " 个" : "";
+  }).filter(Boolean);
+  if (!window.confirm("准备下载 " + lectures + " 讲，共 " + jobs.length + " 个文件。\n" +
+    counts.join("、") + "。\n请确认这些内容均已获准保存。继续下载吗？")) return;
   busy = true;
   stopping = false;
   updateControls();

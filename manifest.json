@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "NTULearn 课程下载",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "在课程 Media Gallery 中批量选择讲次，下载播放器提供的视频、字幕或逐字稿。",
   "minimum_chrome_version": "106",
   "permissions": ["scripting", "webNavigation", "downloads", "storage"],
